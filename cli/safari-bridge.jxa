@@ -1,0 +1,90 @@
+function run(argv) {
+  const command = argv[0] || "list";
+  const Safari = Application("Safari");
+  Safari.includeStandardAdditions = true;
+
+  if (command === "list") {
+    return JSON.stringify(listTabs(Safari));
+  }
+
+  if (command === "extract") {
+    const windowIndex = Number(argv[1]);
+    const tabIndex = Number(argv[2]);
+    const collectorPath = argv[3];
+
+    if (!Number.isInteger(windowIndex) || !Number.isInteger(tabIndex) || !collectorPath) {
+      throw new Error("Usage: extract <windowIndex> <tabIndex> <collectorPath>");
+    }
+
+    const windows = Safari.windows();
+    if (!windows[windowIndex]) {
+      throw new Error(`Safari window ${windowIndex + 1} was not found.`);
+    }
+
+    const tabs = windows[windowIndex].tabs();
+    if (!tabs[tabIndex]) {
+      throw new Error(`Safari tab ${tabIndex + 1} was not found in window ${windowIndex + 1}.`);
+    }
+
+    const app = Application.currentApplication();
+    app.includeStandardAdditions = true;
+    const collector = app.read(Path(collectorPath));
+    return Safari.doJavaScript(collector, { in: tabs[tabIndex] });
+  }
+
+  throw new Error(`Unknown command: ${command}`);
+}
+
+function listTabs(Safari) {
+  const rows = [];
+  const windows = Safari.windows();
+
+  for (let windowIndex = 0; windowIndex < windows.length; windowIndex += 1) {
+    const win = windows[windowIndex];
+    const tabs = win.tabs();
+    const current = currentTabInfo(win);
+    let activeMatched = false;
+
+    for (let tabIndex = 0; tabIndex < tabs.length; tabIndex += 1) {
+      const tab = tabs[tabIndex];
+      const title = safeValue(() => tab.name(), "");
+      const url = safeValue(() => tab.url(), "");
+      const active = !activeMatched && current.title === title && current.url === url;
+
+      if (active) {
+        activeMatched = true;
+      }
+
+      rows.push({
+        browser: "Safari",
+        windowIndex,
+        tabIndex,
+        active,
+        title,
+        url
+      });
+    }
+  }
+
+  return rows;
+}
+
+function currentTabInfo(win) {
+  const tab = safeValue(() => win.currentTab(), null);
+  if (!tab) {
+    return { title: "", url: "" };
+  }
+  return {
+    title: safeValue(() => tab.name(), ""),
+    url: safeValue(() => tab.url(), "")
+  };
+}
+
+function safeValue(fn, fallback) {
+  try {
+    const value = fn();
+    return value == null ? fallback : value;
+  } catch (_error) {
+    return fallback;
+  }
+}

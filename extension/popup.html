@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="popup.css">
+    <title>ThreadSaver</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Thread save</h1>
+        <p id="scope">Current tab</p>
+      </header>
+
+      <fieldset>
+        <label>
+          <input id="includeTranscript" type="checkbox" checked>
+          Markdown transcript
+        </label>
+        <label>
+          <input id="includeCodeFiles" type="checkbox" checked>
+          Code blocks as files
+        </label>
+        <label>
+          <input id="includeLinks" type="checkbox" checked>
+          Links index
+        </label>
+        <label>
+          <input id="includeImages" type="checkbox">
+          Try to include large images
+        </label>
+        <label>
+          <input id="includeManifest" type="checkbox" checked>
+          JSON manifest
+        </label>
+      </fieldset>
+
+      <label class="selectLabel" for="exportMode">Download mode</label>
+      <select id="exportMode">
+        <option value="auto" selected>Auto: zip when needed</option>
+        <option value="zip">Always ZIP folder</option>
+      </select>
+
+      <button id="exportButton" type="button">Export</button>
+      <p id="status" role="status">Ready.</p>
+    </main>
+    <script src="src/popup.js"></script>
+  </body>
+</html>

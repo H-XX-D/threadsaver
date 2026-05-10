@@ -1,0 +1,30 @@
+name: package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+
+jobs:
+  package:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+      - run: npm run make:chrome
+      - run: npm run make:safari
+      - name: Archive Safari wrapper
+        run: ditto -c -k --keepParent "build/ThreadSaver" dist/threadsaver-safari-wrapper.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: threadsaver-packages
+          path: |
+            dist/threadsaver-chrome.zip
+            dist/threadsaver-safari-wrapper.zip

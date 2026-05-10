@@ -1,0 +1,18 @@
+{
+  "name": "threadsaver",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Export open AI chat threads from Safari and Chrome as transcripts, files, folders, and archives.",
+  "bin": {
+    "threadsaver": "cli/threadsaver.js"
+  },
+  "scripts": {
+    "list": "node cli/threadsaver.js list",
+    "pull": "node cli/threadsaver.js pull",
+    "install:local": "THREADSAVER_REPO=$PWD bash scripts/install.sh",
+    "test": "node tests/exporter.test.js && node tests/cli.test.js",
+    "make:chrome": "node scripts/make-chrome-extension.js",
+    "make:all": "npm run make:chrome && npm run make:safari",
+    "make:safari": "bash scripts/make-safari-project.sh"
+  }
+}

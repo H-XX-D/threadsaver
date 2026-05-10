@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  min-width: 290px;
+  background: Canvas;
+  color: CanvasText;
+}
+
+main {
+  padding: 14px;
+}
+
+header {
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+#scope {
+  color: color-mix(in srgb, CanvasText 62%, transparent);
+  font-size: 12px;
+  margin-top: 3px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+fieldset {
+  border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px;
+}
+
+label {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  line-height: 1.25;
+}
+
+input[type="checkbox"] {
+  height: 16px;
+  margin: 0;
+  width: 16px;
+}
+
+.selectLabel {
+  color: color-mix(in srgb, CanvasText 72%, transparent);
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+select {
+  background: Canvas;
+  border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+  border-radius: 7px;
+  color: CanvasText;
+  font: inherit;
+  min-height: 32px;
+  padding: 4px 8px;
+  width: 100%;
+}
+
+button {
+  align-items: center;
+  background: #0f766e;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-weight: 650;
+  justify-content: center;
+  margin-top: 12px;
+  min-height: 38px;
+  width: 100%;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+#status {
+  color: color-mix(in srgb, CanvasText 68%, transparent);
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 10px;
+  min-height: 32px;
+}
