@@ -6,7 +6,7 @@ Supported providers include ChatGPT, Claude, Gemini, Grok, Perplexity, Poe, and 
 
 ## One-Line Install
 
-After publishing this repo to GitHub, the install command is:
+The install command is:
 
 ```sh
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/H-XX-D/threadsaver/main/scripts/install.sh)"
